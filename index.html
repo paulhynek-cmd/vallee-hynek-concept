@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A book of conversations</title>
+<meta name="claude:search" content="A concept page for a co-authored dialogue book, built from recorded conversations and email exchanges in the spirit of a classic 1975 book of conversations about unexplained aerial phenomena. It lays out working titles, eight conversation themes drawn as a constellation over a desert night sky, a simple session rhythm, the manuscript tools that support the editing, and who does what. It reads like a book proposal or pitch sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, literary invitation between two colleagues; calm, few hues, lots of air
+   IDEA an astronomer's star chart over the desert where the conversation began
+   PICTURE a night sky above a desert ridge, the eight themes as a numbered constellation of differently coloured stars joined by one path
+   COLOUR deep dusk violet ground in both themes, starlight ink, rose dusk accent, pale periwinkle support
+   TYPE Spectral for titles, Source Sans 3 for text
+   LAYOUT title across the top, sky full width beneath; phone: title, sky, then sections stacked */
+:root{color-scheme:dark;--bg:#15122b;--bg2:#1d1939;--ink:#f3eee6;--soft:#c9c3d8;--rose:#f4a08a;--peri:#9aa4e6;--line:rgba(243,238,230,.16)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,5vw,52px);text-wrap:balance;max-width:17ch}
+h2{font-size:clamp(26px,3.2vw,34px);text-wrap:balance;margin-bottom:14px}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 14px;max-width:66ch}
+a{color:var(--rose)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.top{padding-bottom:18px}
+.byline{color:var(--soft);margin-top:14px;font-size:17px}
+.lede{font-size:19px;color:var(--ink);margin-top:18px;max-width:60ch}
+.sky{position:relative;height:clamp(360px,52vw,560px);background:linear-gradient(#15122b 0%,#221c47 46%,#4a2f5e 72%,#b86a6a 92%,#e8a07f 100%)}
+.sky svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+svg text{paint-order:stroke;stroke:#1a1534;stroke-width:4px;font:600 14px "Source Sans 3",sans-serif;fill:var(--ink)}
+.tw{animation:tw 3.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.tw{animation:none}}
+.ground{background:#2a1d33}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.titles{list-style:none;padding:0;margin:8px 0 0}
+.titles li{font-family:Spectral,Georgia,serif;font-size:22px;padding:10px 0;border-bottom:1px solid var(--line)}
+.titles li span{display:block;font-family:"Source Sans 3",sans-serif;font-size:15px;color:var(--soft)}
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 40px;list-style:none;padding:0;margin:22px 0 0}
+.themes li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 14px;padding:18px 0;border-top:1px solid var(--line)}
+.num{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:600 17px Spectral,serif;background:var(--ink);color:var(--bg);box-shadow:0 0 18px rgba(243,238,230,.45)}
+.themes p{margin:6px 0 0;font-size:16px;color:var(--soft)}
+.alt{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;list-style:none;padding:0;margin:26px 0 18px;counter-reset:s}
+.steps li{position:relative;padding:0 16px 0 0}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--peri);color:var(--peri);font:600 16px Spectral,serif;margin-bottom:12px;background:var(--bg2);position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:17px;left:34px;right:0;height:1.5px;background:var(--peri);opacity:.5}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:18px}
+.steps p{font-size:15.5px;color:var(--soft);margin-top:6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;margin-top:14px}
+th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--soft)}
+td:first-child{width:42%}
+.yes{color:var(--ink)}
+.dim{color:var(--soft)}
+.next{list-style:none;padding:0;margin:10px 0 0}
+.next li{padding:10px 0 10px 30px;position:relative;border-bottom:1px solid var(--line)}
+.next li::before{content:"";position:absolute;left:2px;top:17px;width:12px;height:12px;border:1.5px solid var(--rose);border-radius:3px}
+.ed{background:#f3eee6;color:#1d1939}
+.ed h2,.ed h3{color:#15122b}
+.ed p{color:#3b3552}
+.ed .dim{color:#5b5470}
+.edtop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.page{background:#fffdf8;border:1px solid #ddd5c6;border-radius:6px;box-shadow:0 18px 40px -24px rgba(21,18,43,.5);padding:22px 22px 18px;position:relative;font-size:15px}
+.page .bar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#6b6480;border-bottom:1px solid #e8e0d2;padding-bottom:10px;margin-bottom:12px}
+.page .bar b{color:#15122b;font:600 15px Spectral,serif}
+.para{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:8px 0}
+.pn{font:600 13px "Source Sans 3",sans-serif;color:#8a82a0;white-space:nowrap;padding-top:2px}
+.who{font:600 14px Spectral,serif;margin-bottom:5px}
+.who.v{color:#7b4bb0}.who.h{color:#c0573f}
+.ln{height:8px;border-radius:4px;background:#e4ddd0;margin:7px 0}
+.para.hl{background:#fff2c9;border-radius:4px;margin-inline:-8px;padding-inline:8px}
+.pin{position:absolute;right:-10px;top:150px;background:#15122b;color:#f3eee6;font-size:13px;line-height:1.35;padding:9px 12px;border-radius:8px;max-width:190px;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.pin::before{content:"";position:absolute;left:-7px;top:14px;border:7px solid transparent;border-left:0;border-right-color:#15122b}
+.tag{display:inline-block;font-size:12.5px;background:#ece5f7;color:#5a3a8a;border-radius:999px;padding:2px 9px;margin:8px 6px 0 0}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 36px;margin-top:40px}
+.groups h3{font-size:19px;padding-bottom:8px;border-bottom:2px solid #15122b;margin-bottom:6px}
+.tools{list-style:none;padding:0;margin:0}
+.tools li{padding:9px 0;border-bottom:1px solid #ddd5c6;font-size:15.5px;color:#3b3552}
+.tools b{color:#15122b;display:block;font-weight:600}
+.readers{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.readers span{background:#15122b;color:#f3eee6;border-radius:999px;padding:4px 12px;font-size:14px}
+@media(max-width:820px){.edtop{grid-template-columns:minmax(0,1fr)}.pin{position:static;max-width:none;margin-top:12px}.pin::before{display:none}}
+footer{color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 18px 50px}.steps li::before{position:absolute;left:0;top:0;margin:0}.steps li::after{top:34px;bottom:0;left:17px;right:auto;width:1.5px;height:auto}}
+@media(max-width:720px){.cols,.themes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body{font-size:16px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;width:auto}.stack td:first-child{font-weight:600}.stack td:not(:first-child)::before{content:attr(data-l);color:var(--soft)}.stack td:empty{display:none}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="wrap">
+<h1>A book of conversations, fifty years on from the edge</h1>
+<p class="byline">Jacques Vallee and Paul Hynek · concept sketch, December 2026</p>
+<p class="lede">A dialogue book built the way <em>The Edge of Reality</em> was: real exchanges, in person and by email, lightly edited with both voices left intact. Eight themes, one simple rhythm, and a manuscript editor that keeps the writing load on Jacques small.</p>
+</div></header>
+
+<div class="sky" role="img" aria-label="A night sky over a desert ridge, with eight numbered stars joined in a constellation, one for each conversation theme">
+<svg id="sky" aria-hidden="true"></svg>
+</div>
+
+<section class="band ground"><div class="wrap cols">
+<div>
+<h2>The idea</h2>
+<p>The 1975 book caught Jacques and Allen Hynek thinking out loud at a turning point for the field. This one does the same half a century later, with the phenomenon back in Congress, scientists handling physical samples, and AI changing how we look for patterns and what we mean by intelligence.</p>
+<p>The seed was our panel at Contact in the Desert. The book grows from talks and rounds of email, which Paul compiles and edits so the writing load on Jacques stays small.</p>
+</div>
+<div>
+<h2>Working titles</h2>
+<p class="dim">Placeholders to react to, not decisions.</p>
+<ul class="titles">
+<li>Beyond the Edge of Reality<span>A direct nod to the 1975 book</span></li>
+<li>Return to the Edge</li>
+<li>The Edge, Fifty Years On</li>
+<li>The Long Conversation<span>Stands on its own</span></li>
+<li>Signals and Messengers</li>
+</ul>
+</div>
+</div></section>
+
+<section class="band" id="themes"><div class="wrap">
+<h2>Eight conversations, roughly a chapter each</h2>
+<p>Each starts from something Jacques has written or lived, then turns to what has changed since.</p>
+<ul class="themes" id="themeList"></ul>
+<p class="dim" style="margin-top:22px">A closing exchange could return to the panel at Contact in the Desert, where this conversation began.</p>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>One theme every six to eight weeks</h2>
+<p>All eight fit in about fourteen months without crowding either calendar. Each theme runs the same cycle.</p>
+<ol class="steps">
+<li><h3>Opening questions</h3><p>Paul emails three to five questions on the theme.</p></li>
+<li><h3>Email round</h3><p>Jacques answers when he has time, long or short. A second exchange only if the thread is alive.</p></li>
+<li><h3>One recorded talk</h3><p>About 60 to 90 minutes, in person when we can, otherwise by video.</p></li>
+<li><h3>Chapter draft</h3><p>Paul turns transcript and emails into a dialogue chapter; the editor checks facts, style and reader response.</p></li>
+<li><h3>One review pass</h3><p>Jacques comments on a review copy: cut, correct or expand. Nothing goes further without his sign-off.</p></li>
+</ol>
+<p class="dim">Conferences we both attend are bonus sessions: a good conversation there can be recorded and folded in.</p>
+</div></section>
+
+<section class="band ed" id="editor"><div class="wrap">
+<div class="edtop">
+<div>
+<h2>How the manuscript editor carries the load</h2>
+<p>The whole book lives in one manuscript file that Paul's editor checks, cross-references and publishes as a private reader page. Every paragraph gets a number, like 3:12 for paragraph twelve of section three, so either of us can point to an exact passage in an email.</p>
+<p>Each speaker turn is its own numbered paragraph, so a note lands on exactly what one of us said. When a chapter is ready, Jacques gets a review copy that takes comments and can read itself aloud: he reads or listens, leaves notes on any paragraph, and he is done. No files to manage, no tracked changes.</p>
+</div>
+<div class="page" role="img" aria-label="A stylised review copy: numbered dialogue paragraphs labelled Vallee and Hynek, with one paragraph highlighted and a comment pinned beside it">
+<div class="bar"><b>Chapter 3 · Holding the evidence</b><span>Review copy · comments and read-aloud</span></div>
+<div class="para"><span class="pn">3:11</span><div><div class="who h">Hynek</div><div class="ln" style="width:92%"></div><div class="ln" style="width:64%"></div></div></div>
+<div class="para hl"><span class="pn">3:12</span><div><div class="who v">Vallee</div><div class="ln" style="width:97%"></div><div class="ln" style="width:88%"></div><div class="ln" style="width:72%"></div><span class="tag">Fact Ledger: figure differs in 5:4</span></div></div>
+<div class="para"><span class="pn">3:13</span><div><div class="who h">Hynek</div><div class="ln" style="width:80%"></div></div></div>
+<div class="para"><span class="pn">3:14</span><div><div class="who v">Vallee</div><div class="ln" style="width:95%"></div><div class="ln" style="width:58%"></div><span class="tag">Claim without a note</span></div></div>
+<div class="pin">Comment on 3:12<br>One note, one click. That is the whole review.</div>
+</div>
+</div>
+<div class="groups">
+<div><h3>Easy for Jacques</h3><ul class="tools">
+<li><b>Review copy</b>One read or listen per chapter, comments pinned to paragraphs.</li>
+<li><b>Paragraph numbers</b>Point to 3:12 in an email instead of quoting.</li>
+<li><b>Voice</b>Flags paragraphs that drift from the book's usual tone, or from passages marked as the voice to match.</li>
+</ul></div>
+<div><h3>Getting the facts right</h3><ul class="tools">
+<li><b>Fact Ledger</b>Finds figures that disagree across chapters, checks that every promise like “as we discuss later” is kept, and keeps notes tied to their text.</li>
+<li><b>Claims Without A Note</b>Flags statements that still need a citation.</li>
+<li><b>Style Sheet</b>Finds terms written more than one way.</li>
+<li><b>Echoes</b>Spots the same source, wording or name turning up in more than one chapter.</li>
+</ul></div>
+<div><h3>Hearing from readers</h3><ul class="tools">
+<li><b>Three test readers per chapter</b><span class="readers"><span>Skeptical scientist</span><span>General reader</span><span>Spiritual seeker</span></span></li>
+<li><b>Chapter Reads</b>An editor’s report, the three test readers and an illustrator’s ideas for each chapter, plus a whole-book summary.</li>
+<li><b>Reader Heatmap</b>Where the three test readers react, paragraph by paragraph.</li>
+</ul></div>
+<div><h3>Thinking and finishing</h3><ul class="tools">
+<li><b>Ask The Book</b>A plain question, answered from the manuscript alone, with paragraph numbers.</li>
+<li><b>Idea Sandbox</b>Ideas and trial passages kept beside the text until we choose to add them.</li>
+<li><b>Version Timeline</b>Compares any two versions, follows one paragraph through time, and brings back older wording.</li>
+<li><b>Print Proof</b>Lays the book out as printed pages and marks widows, orphans and stranded headings.</li>
+</ul></div>
+</div>
+<p class="dim" style="margin-top:28px">The tools do the checking and the bookkeeping. The ideas, the questions and the voices stay ours.</p>
+</div></section>
+
+<section class="band"><div class="wrap cols">
+<div>
+<h2>Who does what</h2>
+<p>Jacques brings his thinking and his voice; Paul handles nearly everything else.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Task</th><th>Jacques</th><th>Paul</th></tr></thead>
+<tbody id="roles"></tbody>
+</table></div>
+
+</div>
+<div>
+<h2>Next steps</h2>
+<ul class="next">
+<li>Jacques reacts to this sketch: themes to add, drop or reorder, and a title leaning.</li>
+<li>Pick the first theme and set a date for the first recorded conversation.</li>
+<li>Paul sends the first opening questions.</li>
+<li>Agree on how we credit authorship and handle rights, before approaching publishers.</li>
+</ul>
+</div>
+</div></section>
+
+<footer class="band"><div class="wrap">Concept sketch for discussion between Jacques Vallee and Paul Hynek, December 2026.</div></footer>
+
+<script>
+{
+const themes=[
+{t:"Fifty years from the edge",d:"What <em>The Edge of Reality</em> got right, what it missed, and what Allen Hynek would make of today. A natural opening chapter, and a personal one for both of us.",s:"Edge"},
+{t:"Beyond the nuts and bolts",d:"The control-system idea from <em>Passport to Magonia</em> and <em>The Invisible College</em>: is the phenomenon shaping belief as much as it is being observed?",s:"Control"},
+{t:"Holding the evidence",d:"Physical samples, isotope ratios and the case files behind <em>Trinity</em>, plus the 2025 review Jacques co-signed, <a href=\"https://arxiv.org/html/2502.06794v2\">The New Science of UAP</a>.",s:"Evidence"},
+{t:"Disclosure and secrecy",d:"Hearings, whistleblowers and official programs, set against the misdirection described in <em>Messengers of Deception</em>. Who gains from what the public believes?",s:"Disclosure"},
+{t:"A new non-human intelligence?",d:"Jacques was there at the start of networked computing. Now AI talks back. Is it a new kind of non-human intelligence, and does it act like the control system he described? Can it help sort the signal in decades of reports?",s:"AI",n:1},
+{t:"Interdimensional encounters",d:"DMT and other altered states produce entity encounters that echo the fairy lore and visitor accounts in <em>Passport to Magonia</em> and <em>Dimensions</em>. Glimpses of the same reality, products of the brain, or something between?",s:"Other worlds",n:1},
+{t:"Consciousness as fundamental",d:"If consciousness is the ground of matter rather than its by-product, what follows for the phenomenon, for AI and for us? Where Paul's <em>Signalarity</em> ideas meet Jacques's thinking on information and reality.",s:"Consciousness",n:1},
+{t:"A life in forbidden science",d:"Looking back across the journals, which close with <a href=\"https://www.anomalistbooks.com/news/?p=2049\">Forbidden Science 7: Final Report</a> (2020 to 2025). What Jacques would tell a young scientist entering the field now.",s:"Journals"}
+];
+const cols=['#f3eee6','#f4a08a','#f7d38a','#9fe0c8','#9aa4e6','#e6a3d8','#8fd0f0','#cfe58f'];
+document.getElementById('themeList').innerHTML=themes.map((x,i)=>`<li><span class="num" style="background:${cols[i]};box-shadow:0 0 18px ${cols[i]}88">${i+1}</span><div><h3>${x.t}</h3><p>${x.d}</p></div></li>`).join('');
+
+const roles=[
+["Answer questions, talk on the record","Yes","Yes"],
+["Draft questions, schedule sessions","","Yes"],
+["Transcribe and edit into chapters","","Yes"],
+["Citations, references, fact checks","Flags anything wrong","Yes"],
+["Sample-reader feedback","","Gathers and summarizes"],
+["Final say on his own words","Yes",""],
+["Agent, publisher, contract","Decide together","Does the legwork"]
+];
+document.getElementById('roles').innerHTML=roles.map(r=>`<tr><td>${r[0]}</td><td data-l="Jacques">${r[1]}</td><td data-l="Paul">${r[2]}</td></tr>`).join('');
+
+/* constellation positions as fractions of the sky box */
+const pos=[[.08,.42],[.2,.22],[.33,.36],[.45,.16],[.58,.3],[.7,.12],[.8,.32],[.92,.2]];
+const s=document.getElementById('sky');
+const draw=()=>{
+const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+let seed=7;const r=()=>(seed=seed*16807%2147483647)/2147483647;
+let bg='';
+const n=Math.round(W*H/2600);
+for(let i=0;i<n;i++){const x=r()*W,y=r()*H*.72,a=.25+r()*.6,rad=r()<.08?1.6:.8;bg+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rad}" fill="#f3eee6" opacity="${a.toFixed(2)}"${r()<.15?` class="tw" style="animation-delay:${(r()*3).toFixed(2)}s"`:''}/>`;}
+const narrow=W<560;
+const P=pos.map(([fx,fy])=>[fx*W,(narrow?.1:.08)*H+fy*H*(narrow?1.1:1)]);
+let path='M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+let stars=P.map((p,i)=>{const c=cols[i];const lab=narrow?'':`<text x="${p[0].toFixed(1)}" y="${(p[1]+34).toFixed(1)}" text-anchor="middle">${themes[i].s}</text>`;return `<circle cx="${p[0]}" cy="${p[1]}" r="18" fill="${c}" opacity=".18"/><circle cx="${p[0]}" cy="${p[1]}" r="${narrow?11:13}" fill="${c}"/><text x="${p[0]}" y="${(p[1]+5).toFixed(1)}" text-anchor="middle" style="stroke:none;fill:#15122b;font:600 ${narrow?13:15}px Spectral,serif">${i+1}</text>${lab}`}).join('');
+/* desert ridge layers */
+const ridge=(base,amp,seedv,fill)=>{let sd=seedv;const rr=()=>(sd=sd*16807%2147483647)/2147483647;let d=`M0 ${H} L0 ${base}`;const steps=14;for(let k=1;k<=steps;k++){const x=W*k/steps;const y=base-amp*(.3+rr()*.7)*(k%4===2?1.6:1);d+=` Q${(x-W/steps/2).toFixed(1)} ${(y-amp*.3).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)}`}return `<path d="${d} L${W} ${H} Z" fill="${fill}"/>`};
+const land=ridge(H*.86,H*.06,11,'#5a3550')+ridge(H*.92,H*.05,29,'#3a2440')+ridge(H*.98,H*.03,47,'#2a1d33');
+/* a lone Joshua-tree-like silhouette on the near ridge */
+const tx=W*(narrow?.82:.86),ty=H*.95,k=Math.min(1,H/520);
+const tree=`<g fill="#2a1d33" stroke="#2a1d33" stroke-linecap="round" stroke-width="${7*k}"><path d="M${tx} ${ty} L${tx} ${ty-70*k} M${tx} ${ty-50*k} Q${tx-24*k} ${ty-60*k} ${tx-26*k} ${ty-92*k} M${tx} ${ty-70*k} Q${tx+20*k} ${ty-80*k} ${tx+22*k} ${ty-110*k}" fill="none"/><circle cx="${tx-26*k}" cy="${ty-96*k}" r="${8*k}"/><circle cx="${tx+22*k}" cy="${ty-114*k}" r="${8*k}"/></g>`;
+s.innerHTML=bg+`<path d="${path}" fill="none" stroke="#9aa4e6" stroke-width="1.5" stroke-dasharray="4 6" opacity=".8"/>`+stars+land+tree;
+};
+const ro=new ResizeObserver(draw);ro.observe(s);
+}
+</script>
+</body>
+</html>
