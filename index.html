@@ -244,7 +244,7 @@ const roles=[
 ["Transcribe and edit into chapters","","Yes"],
 ["Citations, references, fact checks","Flags anything wrong","Yes"],
 ["Sample-reader feedback","Reads and responds","Gathers, summarizes and responds"],
-["Final say on his own words","Yes",""],
+["Final say on his own words","Yes","Yes"],
 ["Agent, publisher, contract","Decide together","Does the legwork"]
 ];
 document.getElementById('roles').innerHTML=roles.map(r=>`<tr><td>${r[0]}</td><td data-l="Jacques">${r[1]}</td><td data-l="Paul">${r[2]}</td></tr>`).join('');
